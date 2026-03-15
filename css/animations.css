@@ -1,0 +1,240 @@
+/* ============================================
+   animations.css — All Animations & Transitions
+   ============================================ */
+
+/* -------- AURORA BACKGROUND -------- */
+@keyframes auroraFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-2%, 1%) rotate(1deg); }
+    50% { transform: translate(1%, -1%) rotate(-1deg); }
+    75% { transform: translate(-1%, 2%) rotate(0.5deg); }
+}
+
+/* -------- PLANE ANIMATION -------- */
+@keyframes flyPlane {
+    0% { left: 20%; }
+    50% { left: 80%; }
+    100% { left: 20%; }
+}
+
+/* -------- MARKER PULSE -------- */
+@keyframes pulseMarker {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4), 0 3px 15px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(255, 215, 0, 0), 0 3px 15px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* -------- FADE IN ANIMATIONS -------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* -------- SLIDE IN -------- */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* -------- BOUNCE -------- */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* -------- SNOWFLAKE --------- */
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0.3;
+    }
+}
+
+@keyframes snowDrift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(30px); }
+}
+
+/* -------- ROUTE LINE DRAW -------- */
+@keyframes routeDraw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* -------- GLOW PULSE -------- */
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(102, 126, 234, 0.4);
+    }
+}
+
+/* -------- SHIMMER -------- */
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+/* -------- TYPING -------- */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* -------- ANIMATION CLASSES -------- */
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown 0.6s ease-out both;
+}
+
+.animate-fade-in-scale {
+    animation: fadeInScale 0.5s ease-out both;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out both;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.5s ease-out both;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out both;
+}
+
+.animate-bounce-in {
+    animation: bounceIn 0.8s ease-out both;
+}
+
+.animate-bounce {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* Staggered delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+
+/* -------- SNOW PARTICLES (CSS fallback) -------- */
+.snowflake {
+    position: fixed;
+    top: -10vh;
+    color: white;
+    font-size: 1rem;
+    pointer-events: none;
+    z-index: 1000;
+    animation: snowfall linear infinite;
+    opacity: 0.8;
+}
+
+.snowflake:nth-child(odd) {
+    animation: snowfall linear infinite, snowDrift 5s ease-in-out infinite;
+}
+
+/* -------- TRANSITION OVERLAY -------- */
+.transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.transition-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
